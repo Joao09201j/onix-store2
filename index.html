@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Onix Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="particles-container" id="particles-container"></div>
+    <div class="bg-animation"></div>
+
+    <header>
+
+        <div class="logo">
+            ONIX STORE
+        </div>
+
+        <nav id="nav-menu">
+            <a href="#">Inicio</a>
+            <a href="#produtos-ancora">Produtos</a>
+            <a href="#contato-ancora">Contato</a>
+            <button id="cart-icon-btn">
+                🛒 Carrinho (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+
+        <div class="menu-toggle" id="mobile-menu-btn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+    </header>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button id="close-cart-btn">&times;</button>
+        </div>
+        
+        <div id="cart-items-container" class="cart-items"></div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">R$ 0</span>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="pix-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="close-modal-btn" class="close-modal">&times;</button>
+            
+            <h2>Pagamento via PIX</h2>
+            <p class="modal-subtitle">Escaneie o QR Code abaixo para pagar</p>
+            
+            <div class="qr-code-area">
+                <div class="qr-code-mock">
+                    <div class="qr-scanner-line"></div>
+                    <img src="img/meu-qrcode.png" alt="QR Code PIX" class="qr-actual-img">
+                </div>
+            </div>
+            
+            <div class="pix-key-container">
+                <label>Chave PIX Copia e Cola:</label>
+                <div class="pix-input-group">
+                    <input type="text" id="pix-key-input" value="21966026737" readonly>
+                    <button id="copy-pix-btn">Copiar</button>
+                </div>
+            </div>
+
+            <div class="modal-total">
+                <span>Valor a pagar:</span>
+                <span id="modal-total-value">R$ 0</span>
+            </div>
+            
+            <div id="modal-actions-area">
+                <button id="confirm-payment-btn" class="confirm-pay-btn">Confirmar Pagamento</button>
+            </div>
+            
+            <div id="countdown-area" class="countdown-container hidden">
+                <div class="spinner"></div>
+                <p id="countdown-text">Finalizando pagamento, aguarde <span id="timer-seconds">5</span> segundos...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-card product-modal-card">
+            <button id="close-product-modal-btn" class="close-modal">&times;</button>
+            
+            <div class="product-modal-content">
+                <div class="modal-product-img">
+                    <img id="modal-p-img" src="" alt="Produto">
+                </div>
+                <div class="modal-product-info">
+                    <h2 id="modal-p-name">Nome do Produto</h2>
+                    <p id="modal-p-price" class="price">R$ 0</p>
+                    
+                    <div class="product-specs">
+                        <h3>Especificações Técnicas:</h3>
+                        <ul id="modal-p-specs">
+                            </ul>
+                    </div>
+                    
+                    <button id="modal-add-to-cart-btn" class="checkout-btn" style="margin-top: 20px;">
+                        Adicionar ao Carrinho 🛒
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+
+        <div class="hero-container">
+            
+            <div class="hero-text">
+                <h1>
+                    Tecnologia do Futuro
+                </h1>
+                <p>
+                    A loja mais insana da internet.
+                </p>
+                <button onclick="document.getElementById('produtos-ancora').scrollIntoView({ behavior: 'smooth' })">
+                    Explorar
+                </button>
+            </div>
+
+            <div class="about-me-hero">
+                <div class="about-img">
+                    <img src="img/sua-foto.png" alt="Minha Foto">
+                </div>
+                <div class="about-content">
+                    <h2>Sobre Mim</h2>
+                    <p>
+                        Olá! Sou o criador da Onix Store. Desenvolvo interfaces digitais inovadoras, 
+                        identidades visuais marcantes e soluções que unem design de alta performance 
+                        com a tecnologia do futuro.
+                    </p>
+                    <p>
+                        Meu objetivo é transformar ideias em experiências visuais únicas, interativas e totalmente otimizadas para o mercado moderno.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="products-section" id="produtos-ancora">
+        
+        <div class="categories-menu">
+            <button class="category-btn active" data-filter="all">Todos</button>
+            <button class="category-btn" data-filter="computador">Computador</button>
+            <button class="category-btn" data-filter="apple">Apple</button>
+            <button class="category-btn" data-filter="videogames">Vídeo Games</button>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="card" data-id="1" data-name="Iphone 15" data-price="4999" data-category="apple">
+                <div class="product-img">
+                    <img src="img/produto1.png">
+                </div>
+                <h2>Iphone 15</h2>
+                <p class="price">R$ 4.999</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="2" data-name="Ps5 Pro" data-price="24999" data-category="videogames">
+                <div class="product-img">
+                    <img src="img/produto2.png">
+                </div>
+                <h2>Ps5 Pro</h2>
+                <p class="price">R$ 24.999</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="3" data-name="Apple Watch" data-price="9999" data-category="apple">
+                <div class="product-img">
+                    <img src="img/produto3.png">
+                </div>
+                <h2>Apple Watch</h2>
+                <p class="price">R$ 9.999</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="5" data-name="Apple Vision Pro" data-price="29999" data-category="apple">
+                <div class="product-img">
+                    <img src="img/produto5.png" alt="Apple Vision Pro">
+                </div>
+                <h2>Apple Vision Pro</h2>
+                <p class="price">R$ 29.999</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="4" data-name="AirPods Max Ultra" data-price="5999" data-category="apple">
+                <div class="product-img">
+                    <img src="img/produto4.png" alt="AirPods Max">
+                </div>
+                <h2>AirPods Max Ultra</h2>
+                <p class="price">R$ 5.999</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="6" data-name="PlayStation 4 Pro" data-price="2199" data-category="videogames">
+                <div class="product-img">
+                    <img src="img/produto6.png" alt="PlayStation 4 Pro">
+                </div>
+                <h2>PlayStation 4 Pro</h2>
+                <p class="price">R$ 2.199</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+            <div class="card" data-id="7" data-name="Xbox Series X" data-price="4299" data-category="videogames">
+                <div class="product-img">
+                    <img src="img/produto7.png" alt="Xbox Series X">
+                </div>
+                <h2>Xbox Series X</h2>
+                <p class="price">R$ 4.299</p>
+                <button class="add-to-cart-btn">Comprar</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact-section" id="contato-ancora">
+        <div class="contact-container">
+            <h2>Ficou com alguma dúvida?</h2>
+            <p>Clique no botão abaixo para iniciar um chat direto comigo no WhatsApp. Estou pronto para ajudar com suporte ou orçamentos!</p>
+            
+            <a href="https://wa.me/5521966026737text=Olá!%20Vi%20o%20seu%20site%20Onix%20Store%20e%20gostaria%20de%20tirar%20uma%20dúvida." target="_blank" class="whatsapp-neon-btn">
+                <span class="btn-icon">💬</span> Chamar no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
